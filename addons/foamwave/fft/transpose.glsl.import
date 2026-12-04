@@ -1,0 +1,13 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://rhg7c100ak48"
+path="res://.godot/imported/transpose.glsl-cdc5b07fb5d8de780c80893712fce4f6.res"
+
+[deps]
+
+source_file="res://addons/foamwave/fft/transpose.glsl"
+dest_files=["res://.godot/imported/transpose.glsl-cdc5b07fb5d8de780c80893712fce4f6.res"]
+
+[params]

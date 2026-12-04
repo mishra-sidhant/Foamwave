@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://demo/storm.tscn" id="ocean"]
+
+[node name="WoodblockSea" instance=ExtResource("ocean")]
+treatment = 2
+start_wide = true

@@ -1,0 +1,67 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://demo/storm.gd" id="1"]
+[ext_resource type="Script" path="res://addons/foamwave/water/ocean.gd" id="2"]
+[ext_resource type="Texture2D" path="res://demo/environment/kloofendal_overcast_puresky_2k.hdr" id="3"]
+
+[ext_resource type="Shader" path="res://demo/environment/squall.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://demo/environment/wasteland_clouds_puresky.hdr" id="5"]
+
+[ext_resource type="AudioStream" path="res://demo/environment/gale.wav" id="6"]
+
+[sub_resource type="ShaderMaterial" id="clouds"]
+shader = ExtResource("4")
+shader_parameter/panorama = ExtResource("3")
+shader_parameter/cloud_bank = ExtResource("5")
+
+[sub_resource type="Sky" id="sky"]
+radiance_size = 4
+sky_material = SubResource("clouds")
+
+[sub_resource type="Environment" id="weather"]
+background_mode = 2
+sky = SubResource("sky")
+sky_rotation = Vector3(0, 2.14, 0)
+background_energy_multiplier = 0.74
+ambient_light_source = 3
+ambient_light_energy = 0.91
+reflected_light_source = 2
+tonemap_mode = 4
+tonemap_exposure = 0.92
+fog_enabled = true
+fog_light_color = Color(0.48,0.54,0.56,1)
+fog_light_energy = 0.75
+fog_density = 0.00145
+fog_sky_affect = 0.025
+fog_aerial_perspective = 0.60
+
+[node name="Storm" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Weather" type="WorldEnvironment" parent="."]
+environment = SubResource("weather")
+
+[node name="FilteredSun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-24,-143,0)
+light_color = Color(0.89,0.94,1,1)
+light_energy = 0.74
+light_specular = 0.06
+light_angular_distance = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 145.0
+shadow_bias = 0.045
+shadow_normal_bias = 0.44
+
+[node name="Ocean" type="Node3D" parent="."]
+script = ExtResource("2")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 53.0
+near = 0.14
+far = 4800.0
+
+[node name="WindAndSea" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6")
+autoplay = true
+volume_db = -3.0

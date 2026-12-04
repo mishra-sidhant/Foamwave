@@ -1,0 +1,13 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bsc46bhnhnhq2"
+path="res://.godot/imported/fft_unpack.glsl-d8f7a1a932bca6ab8172dd7475755196.res"
+
+[deps]
+
+source_file="res://addons/foamwave/fft/fft_unpack.glsl"
+dest_files=["res://.godot/imported/fft_unpack.glsl-d8f7a1a932bca6ab8172dd7475755196.res"]
+
+[params]

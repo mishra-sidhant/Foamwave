@@ -1,0 +1,13 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://doqxcnkoav4gs"
+path="res://.godot/imported/spectrum_modulate.glsl-5f8e7d8d77f2297bd45212a6e4f04295.res"
+
+[deps]
+
+source_file="res://addons/foamwave/fft/spectrum_modulate.glsl"
+dest_files=["res://.godot/imported/spectrum_modulate.glsl-5f8e7d8d77f2297bd45212a6e4f04295.res"]
+
+[params]

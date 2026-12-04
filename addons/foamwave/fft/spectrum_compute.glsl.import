@@ -1,0 +1,13 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://x4uf2oytk53a"
+path="res://.godot/imported/spectrum_compute.glsl-95d49ac867f9394949450f8df12fbd01.res"
+
+[deps]
+
+source_file="res://addons/foamwave/fft/spectrum_compute.glsl"
+dest_files=["res://.godot/imported/spectrum_compute.glsl-95d49ac867f9394949450f8df12fbd01.res"]
+
+[params]
