@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FoamwavePrintPreset" format=3]
+
+[ext_resource type="Script" path="res://addons/foamwave/print/print_preset.gd" id="preset"]
+
+[resource]
+resource_name = "Vermilion"
+script = ExtResource("preset")
+deep_water = Color(0.20000000, 0.11764706, 0.21960784, 1)
+mid_water = Color(0.67843137, 0.30980392, 0.26666667, 1)
+pale_wash = Color(0.87450980, 0.57647059, 0.43921569, 1)
+paper = Color(1.00000000, 0.90196078, 0.70980392, 1)
+key_ink = Color(0.29019608, 0.15294118, 0.21568627, 1)
+line_weight = 1.65
+crest_shape = 1
+crest_height = 1.26
+crest_spacing = 0.96
+foam_amount = 1.09

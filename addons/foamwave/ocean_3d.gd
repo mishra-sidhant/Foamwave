@@ -20,6 +20,7 @@ func _ready() -> void:
 	set_sea_state(weather,true)
 	super._ready()
 	if active:
+		print_preset_changed.connect(_apply_light)
 		set_treatment(appearance)
 		_apply_light()
 

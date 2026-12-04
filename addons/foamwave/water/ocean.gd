@@ -1,5 +1,18 @@
 class_name FoamwaveOcean extends Node3D
 
+signal print_preset_changed
+
+const HIROSHIGE = preload("res://addons/foamwave/print/presets/hiroshige.tres")
+## In Hiroshige appearance, expand this resource to edit the inks and crest carving.
+@export var print_preset: FoamwavePrintPreset = HIROSHIGE:
+	set(value):
+		if print_preset != null and print_preset.changed.is_connected(_on_print_preset_changed):
+			print_preset.changed.disconnect(_on_print_preset_changed)
+		print_preset = value if value != null else HIROSHIGE
+		if is_inside_tree():
+			print_preset.changed.connect(_on_print_preset_changed)
+		_on_print_preset_changed()
+
 enum Quality { FULL, ECONOMY }
 ## Selected before entering the tree. Both tiers retain all four spectral bands.
 @export var quality:Quality=Quality.FULL
@@ -31,7 +44,14 @@ var impacts:=PackedVector4Array()
 var active:=false
 var splash_material:=StandardMaterial3D.new()
 
+func _on_print_preset_changed() -> void:
+	if active and treatment==2:
+		print_preset.apply_to(printed,lip_ink)
+		print_preset_changed.emit()
+
 func _ready() -> void:
+	if not print_preset.changed.is_connected(_on_print_preset_changed):
+		print_preset.changed.connect(_on_print_preset_changed)
 	if not RenderingServer.get_rendering_device():
 		push_error("Storm Ocean requires the Forward+ renderer and a compute-capable GPU.")
 		return
@@ -104,18 +124,15 @@ func set_treatment(mode:int) -> void:
 	material=photographic if treatment==0 else printed
 	surface.material_override=material
 	lips.visible=treatment!=0
-	var satta:=treatment==2
-	if treatment!=0:
+	if treatment==2:
+		print_preset.apply_to(printed,lip_ink)
+	elif treatment==1:
 		var colors:=["203e5f","29638d","d4e3d9","faf4e1","30465a"]
-		if satta:colors=["10364c","608b8f","91afa8","eae1c2","303e39"]
 		var inks:=["indigo","prussian","pale","reserve","key_ink"]
 		for layer in [printed,lip_ink]:
 			for i in inks.size():layer.set_shader_parameter(inks[i],Color(colors[i]))
-		printed.set_shader_parameter("satta",satta)
-		lip_ink.set_shader_parameter("satta",satta)
-		var cut:=preload("res://addons/foamwave/print/cuts/satta.png") if satta else preload("res://addons/foamwave/print/cuts/kanagawa.png")
-		printed.set_shader_parameter("woodcut",cut)
-		lip_ink.set_shader_parameter("woodcut",cut)
+			layer.set_shader_parameter("satta",false)
+			layer.set_shader_parameter("woodcut",preload("res://addons/foamwave/print/cuts/kanagawa.png"))
 	var drop_material:ShaderMaterial=spray.draw_pass_1.material
 	drop_material.set_shader_parameter("treatment",treatment)
 	_upload_impacts()
@@ -251,6 +268,8 @@ func strike_water(world_xz: Vector2, strength:=1.) -> bool:
 	return true
 
 func _exit_tree() -> void:
+	if print_preset.changed.is_connected(_on_print_preset_changed):
+		print_preset.changed.disconnect(_on_print_preset_changed)
 	active=false
 	probes.enabled=false
 	displacement.texture_rd_rid=RID()

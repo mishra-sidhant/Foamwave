@@ -19,9 +19,15 @@ static func apply_water(ocean:FoamwaveOcean, index:int) -> void:
 	for material:ShaderMaterial in [ocean.printed,ocean.lip_ink]:
 		material.set_shader_parameter("use_daylight",lit)
 	if not lit:
-		drop.set_shader_parameter("hiro",null)
-		drop.set_shader_parameter("shadow",null)
-		ocean.set_splash_color(Color("faf4e1") if ocean.treatment==1 else Color("eae1c2"))
+		if ocean.treatment==2:
+			var preset:=ocean.print_preset
+			drop.set_shader_parameter("hiro",FoamwavePrintPreset.tint(Color(.92,.88,.76),preset.paper,Color("eae1c2")))
+			drop.set_shader_parameter("shadow",FoamwavePrintPreset.tint(Color(.53,.65,.64),preset.pale_wash,Color("91afa8")))
+			ocean.set_splash_color(preset.paper)
+		else:
+			drop.set_shader_parameter("hiro",null)
+			drop.set_shader_parameter("shadow",null)
+			ocean.set_splash_color(Color("faf4e1") if ocean.treatment==1 else Color("eae1c2"))
 		return
 	var setup:Dictionary=SETUPS[index-1]
 	var direction:Vector3=setup.ray.normalized()
@@ -33,7 +39,7 @@ static func apply_water(ocean:FoamwaveOcean, index:int) -> void:
 		material.set_shader_parameter("lit_paper",light)
 	ocean.printed.set_shader_parameter("glint_pigment",Color(setup.gleam))
 	ocean.printed.set_shader_parameter("glint_strength",setup.strength)
-	var spray_color:=Color("eae1c2")*shade.lerp(light,.72)
+	var spray_color:=ocean.print_preset.paper*shade.lerp(light,.72)
 	drop.set_shader_parameter("hiro",spray_color)
-	drop.set_shader_parameter("shadow",Color("869fa0")*shade)
+	drop.set_shader_parameter("shadow",FoamwavePrintPreset.tint(Color("869fa0"),ocean.print_preset.pale_wash,Color("91afa8"))*shade)
 	ocean.set_splash_color(spray_color)

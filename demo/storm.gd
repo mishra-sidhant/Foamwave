@@ -58,6 +58,7 @@ func _ready() -> void:
 	original_sun_transform=$FilteredSun.transform
 	original_sun_color=$FilteredSun.light_color
 	original_sun_energy=$FilteredSun.light_energy
+	ocean.print_preset_changed.connect(_refresh_print_light)
 	if start_wide:shot=3
 	set_treatment(treatment)
 	reset_view()
@@ -72,9 +73,12 @@ func set_treatment(value:int) -> void:
 
 	set_light_study(light_study)
 
+func _refresh_print_light() -> void:
+	preload("res://demo/showcase_daylight.gd").apply(self,light_study)
+
 func set_light_study(value:int) -> void:
 	light_study=clampi(value,0,4)
-	preload("res://demo/showcase_daylight.gd").apply(self,light_study)
+	_refresh_print_light()
 
 func reset_view() -> void:
 	if shot==3:

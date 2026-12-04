@@ -10,6 +10,7 @@ uniform vec4 spans;
 uniform vec2 wind;
 uniform vec2 grid_center;
 uniform float gale_water=0.;
+uniform float crest_height=1.;
 varying vec2 cut_uv;
 varying float power;
 varying float sun_facing;
@@ -50,7 +51,7 @@ void vertex(){
 	strength*=1.-smoothstep(4.5,6.2,abs(along));
 	strength*=1.-smoothstep(54.,80.,distance(q,grid_center));
 	float shoulder=.78+.22*sin(u*.71+v*.43+sin(u*.29));
-	float finger=(satta?.99:1.57)*strength*shoulder*(.72+.40*smoothstep(-.6,2.6,peak));
+	float finger=(satta?.99*crest_height:1.57)*strength*shoulder*(.72+.40*smoothstep(-.6,2.6,peak));
 	// Foam volume tapers inside the lens clearance of the close waterline camera.
 	float lens_distance=distance(q+d.xz,CAMERA_POSITION_WORLD.xz);
 	float clearance=satta?smoothstep(2.9,7.1,lens_distance):smoothstep(.9,3.2,lens_distance);
@@ -61,7 +62,7 @@ void vertex(){
 	float y=d.y+disturbance(q+d.xz).x-.24+dot(low.xy+mid.xy,offset)*(1.-t)+finger*(sin(t*2.04)*1.10+t*.025);
 	VERTEX=vec3(xz.x,y,xz.y)-MODEL_MATRIX[3].xyz;
 	float sweep=.20*sin(u*.63+v*.27)+.17*sin(u*.19-v*.45);
-	cut_uv=vec2(u/(satta?6.9:12.7)+v*.137+sweep*.17,clamp((1.-t)*1.60,.004,.996));
+	cut_uv=vec2(u/(satta?6.9*crest_spacing:12.7)+v*.137+sweep*.17,clamp((1.-t)*1.60,.004,.996));
 	extent=t;
 	ridge_u=u+v*.43;
 	white_base=clamp(breaking*.92+(1.-(1.-low.w)*(1.-mid.w))*.87,0.,1.);
@@ -89,7 +90,7 @@ void fragment(){
 	vec3 aerated=mix(mix(pale.rgb,reserve.rgb,.62),mix(indigo.rgb,prussian.rgb,.24),cavity);
 	wall=mix(wall,aerated,root_foam);
 	float cap=smoothstep(shoulder-.047,shoulder-.025,extent+.023*flow);
-	vec3 ink=mix(wall,cut.rgb,cap);
+	vec3 ink=mix(wall,carved_ink(cut.rgb),cap);
 	if(use_daylight)ink=exposed_ink(ink,sun_facing);
 	ALBEDO=impression(ink,FRAGCOORD.xy);
 }

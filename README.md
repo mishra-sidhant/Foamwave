@@ -2,13 +2,17 @@
 
 **A live ocean for Godot that can look like a photographic storm or a Hiroshige woodblock print.** Drop a buoy into the swell. Switch the art direction while it rolls. The hull, breaking wave, lingering foam and spray carry on through the switch.
 
-[![One buoy riding one swell, drawn in photographic storm water and a Japanese woodblock sea](docs/media/one-swell.webp)](https://github.com/mishra-sidhant/Foamwave/releases/download/v0.1.0/one-swell.mp4)
+[![Celadon on the left and Vermilion on the right, rendering the same seven seconds of moving ocean](docs/media/print-presets.webp)](https://github.com/mishra-sidhant/Foamwave/releases/download/v0.2.0/Print-preset-comparison.mp4)
+
+**Celadon** draws fine teal lines and short lace crests. **Vermilion** draws broad red bands and hooked foam on the same swell. Start with Hiroshige, edit the inks and crest shapes in the Godot Inspector, and save your own print. [Watch the full-resolution comparison](https://github.com/mishra-sidhant/Foamwave/releases/download/v0.2.0/Print-preset-comparison.mp4) · [Make a print preset](#make-and-save-a-print-preset)
 
 **[Download the runtime addon](https://github.com/mishra-sidhant/Foamwave/releases/latest/download/foamwave-addon.zip)** · [Original photographic ocean film](https://github.com/mishra-sidhant/Foamwave/releases/download/v0.1.0/original-ocean.mp4) · [Hiroshige in a gale](https://github.com/mishra-sidhant/Foamwave/releases/download/v0.1.0/hiroshige-gale.mp4) · [Hiroshige under four lights](https://github.com/mishra-sidhant/Foamwave/releases/download/v0.1.0/hiroshige-lighting.mp4)
 
 By **Sidhant Mishra (@mishra-sidhant)**. Foamwave builds on Ethan Truong's MIT-licensed **GodotOceanWaves**. The woodblock treatment follows live slopes and breaking ridges with carved foam geometry, curved lines and paper-colored spray. [Credits and licenses](CREDITS.md) · [Upstream ocean](https://github.com/2Retr0/GodotOceanWaves)
 
 ## Try the ocean
+
+[![One buoy riding one swell, drawn in photographic storm water and a Japanese woodblock sea](docs/media/one-swell.webp)](https://github.com/mishra-sidhant/Foamwave/releases/download/v0.1.0/one-swell.mp4)
 
 Open this repository's [project.godot](project.godot) in **Godot 4.7.2**, using **Forward+ and Vulkan**, and press **F5**. Press **B** to drop the buoy, then **F3** and **F2** to see the same swell in both looks. The simulations and tests ran on Windows with an RTX 5070 Ti.
 
@@ -30,6 +34,17 @@ Open this repository's [project.godot](project.godot) in **Godot 4.7.2**, using 
 
 The drop-in leaves the host camera, input, sky, audio and viewport settings under your control. **Print Light** sets the inks and reflection direction on the water. The [showcase scene](demo/sea.tscn) demonstrates the matching sky, sun and camera contour pass.
 
+## Make and save a print preset
+
+The runtime addon includes all three print resources. For the live Print Studio scene, open the [full Godot project](https://github.com/mishra-sidhant/Foamwave/archive/refs/tags/v0.2.0.zip).
+
+1. In Godot's **FileSystem** dock, duplicate [hiroshige.tres](addons/foamwave/print/presets/hiroshige.tres) and give the copy a name. Double-click your copy to open it in the **Inspector**.
+2. Under **Palette**, pick the inks for deep water, mid water, pale wash, paper and outlines. **Linework → Line Weight** sets the width of the wave hatching and foam outlines. Under **Foam Crests**, choose **Fine Lace** or **Hooked**, then adjust the height, spacing and amount of foam. Save the resource using the Inspector's disk icon.
+3. To see your print in motion, open [print_studio.tscn](demo/print_studio.tscn), select its root and drag your file onto **Studio Preset**. Press **F6**. You can keep editing the file in the Local Inspector while the scene runs. Each save updates the moving water. Press **Space** to hold a crest while comparing changes.
+4. To use the print in a level, select the ocean instance, set **Appearance** to **Hiroshige** and drag the same file onto **Print Preset**. Several oceans can share one resource.
+
+In the studio, **[** selects [Celadon](addons/foamwave/print/presets/celadon.tres), with fine teal hatching and short lace crests. **]** selects [Vermilion](addons/foamwave/print/presets/vermilion.tres), with plum troughs, broad red bands and hooked foam. Press **backslash** to return to your assigned print. The camera, swell and accumulated foam continue through each switch.
+
 ## Float your own prop
 
 Add several **FoamwaveFloat3D** markers directly under a **RigidBody3D** with a collision shape. Place the markers around the submerged hull, assign the same ocean to each marker, and divide its waterplane area among them. Each point samples the live water and applies lift and drag at its position. For a 400 kg prop, try four points at 0.25 m² each, with at least 0.6 m of available immersion. In still water that area supports the weight at roughly 0.39 m of immersion. [Float point](addons/foamwave/float_point.gd) · [Six-point buoy example](addons/foamwave/water/wave_buoy.gd)
@@ -50,7 +65,7 @@ The result contains height, normal, vertical velocity, foam and sample age. The 
 
 ## Performance
 
-Godot 4.7.2 Forward+, Vulkan, Windows, RTX 5070 Ti, **1920 × 1080**. Each cell is the median across three uncapped runs of 3,600 frames on the same camera path, with a fixed simulation step and active probes. Wall time includes simulation and offscreen rendering. The viewport GPU timer measures rendering separately. A complete game and display presentation add their own costs.
+Measurements below are from **v0.1.0** on Godot 4.7.2 Forward+, Vulkan, Windows, RTX 5070 Ti, **1920 × 1080**. Each cell is the median across three uncapped runs of 3,600 frames on the same camera path, with a fixed simulation step and active probes. Wall time includes simulation and offscreen rendering. The viewport GPU timer measures rendering separately. A complete game and display presentation add their own costs.
 
 | Treatment | Quality | Wall median | Wall p95 | Viewport GPU median |
 | --- | --- | ---: | ---: | ---: |

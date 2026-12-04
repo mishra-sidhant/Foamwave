@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="FoamwavePrintPreset" format=3]
+
+[ext_resource type="Script" path="res://addons/foamwave/print/print_preset.gd" id="preset"]
+
+[resource]
+resource_name = "Hiroshige"
+script = ExtResource("preset")

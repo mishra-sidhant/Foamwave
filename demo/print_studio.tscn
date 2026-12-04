@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://demo/sea.tscn" id="sea"]
+[ext_resource type="Script" path="res://demo/print_studio.gd" id="studio"]
+
+[node name="PrintStudio" instance=ExtResource("sea")]
+script = ExtResource("studio")

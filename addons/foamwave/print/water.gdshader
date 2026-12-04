@@ -4,6 +4,8 @@ render_mode unshaded,world_vertex_coords,cull_disabled,fog_disabled;
 #include "res://addons/foamwave/print/pigment.gdshaderinc"
 #include "res://addons/foamwave/print/light.gdshaderinc"
 uniform float quiet_water=0.;
+uniform float line_weight=1.;
+uniform float foam_amount=1.;
 uniform sampler2D froth : repeat_enable,filter_linear_mipmap_anisotropic;
 
 uniform sampler2D woodcut : source_color, repeat_enable,filter_linear_mipmap_anisotropic;
@@ -25,6 +27,7 @@ float stripe_area(float x,float duty){
 	return floor(x)*duty+min(fract(x),duty);
 }
 float comb_line(float phase,float width){
+	width=min(width*line_weight,.46);
 	float footprint=max(fwidth(phase),.001);
 	float center=fract(phase)+width;
 	float duty=2.*width;
@@ -113,8 +116,8 @@ void fragment(){
 		float pores=.17+.23*(1.-smoothstep(.43,.64,bubbles))+.11*(1.-stipple);
 		rim-=young*pores;
 	}
-	float level=satta?.46:.42;
-	float outline=edge(level-.019,rim);
+	float level=satta?.46/foam_amount:.42;
+	float outline=edge(level-.019*(satta?line_weight:1.),rim);
 	float under=edge(level,rim);
 	float white_paper=edge(level+.068,rim+.040*(cloud-.5));
 	ink=mix(ink,key_ink.rgb,outline*.91);
@@ -122,7 +125,7 @@ void fragment(){
 	ink=mix(ink,reserve.rgb,white_paper);
 	// Wrap the same carving onto the irregular edge of residual foam. The ink follows
 	// an isoline of the moving foam field as the foam area grows and drains away.
-	float along_cut=uv.x/(satta?5.7:9.8)+.072*uv.y+.077*sweep.x+.082*height;
+	float along_cut=uv.x/(satta?5.7*crest_spacing:9.8)+.072*uv.y+.077*sweep.x+.082*height;
 	float band=(rim-level)/(satta?.18:.21)+.78;
 	vec2 cut_coords=vec2(along_cut,clamp(band,.003,.994));
 	vec2 cut_dx=dFdx(cut_coords),cut_dy=dFdy(cut_coords);
@@ -132,7 +135,7 @@ void fragment(){
 	if(satta)carving_weight*=smoothstep(1.8,4.8,range_m);
 	if(carving_weight>0.){
 		vec4 carving=textureGrad(woodcut,cut_coords,cut_dx,cut_dy);
-		ink=mix(ink,carving.rgb,carving.a*carving_weight);
+		ink=mix(ink,carved_ink(carving.rgb),carving.a*carving_weight);
 	}
 	vec2 foam_flow=vec2(uv.x*.154,uv.y*.129)+sweep*vec2(.09,.085)+height*vec2(-.052,.063);
 	foam_flow+=.067*vec2(sin(uv.y*.58+uv.x*.22),cos(uv.y*.31-uv.x*.47));
